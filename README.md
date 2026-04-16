@@ -1,59 +1,113 @@
-# MustoDoApp
+# 🚀 Todo Signals App (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+A modern Todo application built with **Angular**, showcasing the use of **Signals**, **RxJS**, and a clean architecture using the **Store pattern**.
 
-## Development server
+---
 
-To start a local development server, run:
+## ✨ Features
+
+* 🔐 Authentication (Login / Register)
+* 🔒 Protected routes with Auth Guard
+* ✅ Todo management (Add / Delete / Toggle)
+* 🔍 Search with debounce (RxJS)
+* 🎯 Filters (All / Active / Done)
+* ⚡ Reactive state management with Angular Signals
+* 💾 Persistent data using localStorage
+* 🧪 Unit testing with Angular TestBed
+
+---
+
+## 🧠 Tech Stack
+
+* Angular (latest)
+* TypeScript
+* RxJS
+* Angular Signals
+* SCSS
+
+---
+
+## 🏗️ Architecture
+
+This project follows a clean and scalable architecture:
+
+* **Store Pattern** for state management:
+
+  * `AuthStore`
+  * `TodoStore`
+* **Separation of concerns**:
+
+  * Components → UI only
+  * Stores → Business logic & state
+  * Services → External interactions
+* **Reactive programming** using Signals and RxJS
+
+---
+
+## 📸 Screenshots
+
+### Authentication & Dashboard
+
+<p align="center">
+  <img src="assets/screenshots/login.png" width="30%" />
+  <img src="assets/screenshots/register.png" width="30%" />
+  <img src="assets/screenshots/dashboard.png" width="30%" />
+</p>
+
+---
+
+## ⚙️ Installation
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+👉 App runs on:
+http://localhost:4200
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 🧪 Run Tests
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 📦 Build
 
 ```bash
-ng e2e
+ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+To preview the production build:
 
-## Additional Resources
+```bash
+npx serve -s dist/todo-signals-app/browser
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## 🚀 Key Learnings
+
+This project demonstrates:
+
+* Modern Angular development using **Signals**
+* Efficient state management without heavy libraries
+* Combining **RxJS + Signals**
+* Writing clean, maintainable, and testable code
+* Structuring scalable frontend applications
+
+---
+
+## 👩‍💻 Author
+
+**Nabila SALHI**
+
+---
+
+## ⭐️ Support
+
+If you like this project, feel free to ⭐️ the repository!

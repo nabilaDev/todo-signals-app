@@ -1,0 +1,42 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <header class="auth-header">
+      <h2>Bon retour !</h2>
+      <p>Connectez-vous pour gérer vos tâches</p>
+    </header>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      
+      <div class="form-field" [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+        <label for="email">Adresse email</label>
+        <div class="input-wrapper">
+          <span class="icon">✉️</span>
+          <input id="email" type="email" formControlName="email" placeholder="votre@email.com" autofocus />
+        </div>
+        <small class="error-msg" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          Email invalide
+        </small>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Mot de passe</label>
+        <div class="input-wrapper">
+          <span class="icon">🔒</span>
+          <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+        </div>
+      </div>
+
+      <div *ngIf="error" class="global-error">
+        {{ error }}
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="!loginForm.valid">
+        Se connecter
+      </button>
+
+      <footer class="auth-footer">
+        <p>Pas de compte ? <button type="button" (click)="goToRegister()">Créer un compte</button></p>
+      </footer>
+    </form>
+  </div>
+</div>

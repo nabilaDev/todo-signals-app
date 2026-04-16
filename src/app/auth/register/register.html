@@ -1,0 +1,52 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <header class="auth-header">
+      <h2>Créez votre compte</h2>
+      <p>Organisez vos tâches dès maintenant</p>
+    </header>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      
+      <div class="form-field" [class.error]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+        <label for="username">Nom d'utilisateur</label>
+        <div class="input-wrapper">
+          <span class="icon">👤</span>
+          <input id="username" formControlName="username" placeholder="ex: Nabila" />
+        </div>
+        <small class="error-msg" *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+          Nom d'utilisateur requis
+        </small>
+      </div>
+
+      <div class="form-field" [class.error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+        <label for="email">Adresse email</label>
+        <div class="input-wrapper">
+          <span class="icon">✉️</span>
+          <input id="email" formControlName="email" placeholder="votre@email.com" />
+        </div>
+        <small class="error-msg" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          Format d'email invalide
+        </small>
+      </div>
+
+      <div class="form-field" [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+        <label for="password">Mot de passe</label>
+        <div class="input-wrapper">
+          <span class="icon">🔒</span>
+          <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+        </div>
+        <small class="error-msg" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          Le mot de passe est requis
+        </small>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="registerForm.invalid">
+        S'inscrire
+      </button>
+
+      <footer class="auth-footer">
+        <p>Déjà un compte ? <button type="button" (click)="goToLogin()">Connectez-vous</button></p>
+      </footer>
+    </form>
+  </div>
+</div>

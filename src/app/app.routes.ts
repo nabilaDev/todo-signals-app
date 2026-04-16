@@ -1,3 +1,11 @@
 import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+import { Login } from './auth/login/login';
+import { Register } from './auth/register/register';
+import { Todo } from './todo/todo';
+import { authGuard } from './auth/auth-guard';
+export const routes: Routes = [
+  { path: 'login', component: Login },
+  { path: 'register', component: Register },
+  { path: 'todo', component: Todo, canActivate: [authGuard] },
+  { path: '', redirectTo: 'login', pathMatch: 'full' }
+];

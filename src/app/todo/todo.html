@@ -1,0 +1,44 @@
+<div class="dashboard">
+  <header class="header">
+    <div class="user">
+      <div class="avatar">{{ authStore.user$()?.username?.charAt(0) }}</div>
+      {{ authStore.user$()?.username }}
+    </div>
+    <button class="logout" (click)="authStore.logout()">Logout</button>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><span>Total</span><strong>{{ store.totalCount() }}</strong></div>
+    <div class="stat done"><span>Done</span><strong>{{ store.doneCount() }}</strong></div>
+    <div class="stat active"><span>Active</span><strong>{{ store.totalCount() - store.doneCount() }}</strong></div>
+  </div>
+
+  <div class="actions">
+    <input class="search" placeholder="🔍 Rechercher..." (input)="setSearch($event.target.value)" />
+    <div class="add">
+      <input [(ngModel)]="newTask" placeholder="Nouvelle tâche..." />
+      <button (click)="add(newTask)">Add</button>
+    </div>
+    <div class="filters">
+      <button [class.active]="store.filter() === 'all'" (click)="setFilter('all')">All</button>
+      <button [class.active]="store.filter() === 'active'" (click)="setFilter('active')">Active</button>
+      <button [class.active]="store.filter() === 'done'" (click)="setFilter('done')">Done</button>
+    </div>
+  </div>
+
+  <ul class="list" *ngIf="store.totalCount() > 0">
+    <li *ngFor="let t of store.filteredTodos(); trackBy: trackById" class="todo">
+      <div class="todo-info" [class.done]="t.done" (click)="store.toggleTodo(t.id)">
+        <div class="custom-checkbox"></div>
+        <span>{{ t.title }}</span>
+      </div>
+      <button class="delete" (click)="store.deleteTodo(t.id)">✕</button>
+    </li>
+  </ul>
+  <div class="empty-loader" *ngIf="store.totalCount() === 0">
+    
+      <div class="spinner"></div>
+      <p>Chargement ou aucune tâche disponible...</p>
+    
+  </div>
+</div>

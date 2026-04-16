@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "musto-do-app": {
+    "todo-signals-app": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "musto-do-app:build:production"
+              "buildTarget": "todo-signals-app:build:production"
             },
             "development": {
-              "buildTarget": "musto-do-app:build:development"
+              "buildTarget": "todo-signals-app:build:development"
             }
           },
           "defaultConfiguration": "development"
